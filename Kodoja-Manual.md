@@ -56,5 +56,5 @@ The virus_table.txt results file from kodoja_search.py (see section 2.3) gives a
 
 ``kodoja_retrieve.py –o outdir –r1 dat/R1.fastq –r2 dat/R2.fastq –t 322019``
 
-This generates two files *virus_322019_sequences1.fastq* and *virus_322019_sequences2.fastq* in a subdirectory *subset_files*
+This generates two files **virus_322019_sequences1.fastq** and **virus_322019_sequences2.fastq** in a subdirectory **subset_files**
 
