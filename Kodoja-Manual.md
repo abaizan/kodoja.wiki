@@ -16,13 +16,40 @@ Kodoja can be used in two ways:
 ### 1.1 Download  kodoja scripts using Bioconda
 Bioconda: https://anaconda.org/bioconda/kodoja. Install the code and all its dependences using     
 
-``conda install -c bioconda kodoja``
+``$ conda install -c bioconda kodoja``
 
 Kodoja has multiple tools it depends on, and if you already have some of the tools installed you might find that the version required by Kodoja is different to the version you already have installed (for example Kodoja requires Jellyfish 1.1.12 and you might have version 2.2.6 installed). If this is the case Kodoja will fail with a warning message to inform you if a tool version installed is different. To bypass this you need to create a separate conda environment, before you install kodoja
 
 ``` bash
-conda create –n kodoja
-source activate kodoja
-conda install –c bioconda kodoja
+$ conda create –n kodoja
+$ source activate kodoja
+$ conda install –c bioconda kodoja
 ```
+## 1.2 Download the pre-computed virus databases
+Kraken and Kaiju require k-mer databases for virus sequences. Pre-computed databases have been provided for download from Zenodo (https://doi.org/10.5281/zenodo.1406071). Kraken requires 4 database files database.idx, database.kdb, names.dmp and nodes.dmp (the .dmp files a required to be located in a sub directory named taxonomy) and kaiju requires a single database file kaiju_library.fmi. All these files (and the required directory structure) are provided as a single zipped tar file. Download this file from zenodo and type:
+
+``tar –zxvf  kodojaDB_v1.0.tar.gz``
+
+to untar and unzip the file. This will create a two directories (i) krakenDB: with the database files (database.idx, database.kdb) and the node.dmp and names.dmp files in a sub directory taxonomy. and (ii) kaijuDB: with the kaiju_library.fmi file.
+
+## 1.3 Use kodoja_search.py to search for virus sequences in the RNA-seq data files
+Input files 
+1. RNA-seq data files: RNA-seq data files (paired or single end) in fastq or fasta format
+2. Kraken k-mer database files: database.idx, database.kdb, nodes.dmp, names.dmp (see section 2.2)
+3. Kaiju k-mer database file: kaiju_library.fmi (see section 2.2)
+
+To run the search tool with input datafiles (paired-end RNA-seq) R1.fastq, R2.fastq in directory dat/, Kraken database files in krakenDB/ and Kaiju database files in  kaijuDB/  and an output directory outdir the command line would be:
+
+``kodoja_search.py –o outdir –r1 dat/R1.fastq –r2 dat/R2.fastq –d1 krakenDB/ -d2 kaijuDB/``
+
+Output files
+1. Results file: virus_table.txt: a tab delimited file of the virus sequences identified 
+2. Results files from trimmomatic (trimmed_read1, trimmed_read2)
+3. Results files from fastqc (trimmed_read1_fastqc.html, trimmed_read2.fastqc.html)
+4. Zipped results file from kraken (kraken_FormattedTable.txt.gz)
+5. Zipped results file form kaiju (kaiju_FormattedTable.txt.gz)
+6. Log file (log_file.txt)
+7. Additional files are deposited in the output directory, which are required for kodoja_retrieve.py
+
+
 
