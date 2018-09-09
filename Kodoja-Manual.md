@@ -51,5 +51,10 @@ Output files
 6. Log file (log_file.txt)
 7. Additional files are deposited in the output directory, which are required for kodoja_retrieve.py
 
+## 1.4 Use kodoja_retrieve.py to retrieve reads for a virus of interest
+The virus_table.txt results file from kodoja_search.py (see section 2.3) gives a list of virus sequences identified in the RNA-seq files, and includes the NCBI taxonomic identifier (taxid) for each virus. If you want to extract all the RNA-seq reads that are attributed to a virus of interest, then use kodoja_retrieve.py with the taxid. For example, to retrieve the virus reads with taxid 322019 using the results files created by kodoja_search.py in directory outdir/ and the paired-end RNA-seq fastq files in directory dat/ the command line would be:
 
+kodoja_retrieve.py –o outdir –r1 dat/R1.fastq –r2 dat/R2.fastq –t 322019
+
+Some Markdown text with <span style="color:blue">some *blue* text</span>.
 
