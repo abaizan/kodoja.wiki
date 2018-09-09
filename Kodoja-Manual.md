@@ -56,5 +56,5 @@ The virus_table.txt results file from kodoja_search.py (see section 2.3) gives a
 
 kodoja_retrieve.py –o outdir –r1 dat/R1.fastq –r2 dat/R2.fastq –t 322019
 
-Some Markdown text with <span style="color:blue">some *blue* text</span>.
+Roses are <span style="color:red">red</span>, violets are <span style="color:blue">blue</span>.
 
