@@ -83,15 +83,15 @@ If you want to include a host genome that is not in RefSeq (or any additional vi
 
 ``kodoja_build.py –o kodojaDB/ -e host/ GCA_003260385.1_Cau_v1.0_genomic.fna.gz -x 267555``
 
-# 2.0 Using Kodoja in Galaxy
+## 2.0 Using Kodoja in Galaxy
 
-## 2.1 Install kodoja
+### 2.1 Install kodoja
 Search the Galaxy tool shed https://toolshed.g2.bx.psu.edu/ for “kodoja”. Install the tool into your local installation of Galaxy. See https://galaxyproject.org/admin/tools/add-tool-from-toolshed-tutorial/ for generic information on Galaxy tool installation. You will need administrator rights to your local Galaxy installation to install Kodoja.
 
-## 2.2 K-mer databases for Kodoja in Galaxy
+### 2.2 K-mer databases for Kodoja in Galaxy
 You will need to download the kraken and kaiju database files from https://doi.org/10.5281/zenodo.1406071 and update your Galaxy configuration so that the databases are visible to the tool. Further information on how to do this can be found in the readme file associated with the Galaxy wrapper for Kodoja (accessed at http://toolshed.g2.bx.psu.edu/view/abaizan/kodoja).  
 
-## 2.3 Use kodoja_search.py within Galaxy to search for virus sequences in the RNA-seq data files
+### 2.3 Use kodoja_search.py within Galaxy to search for virus sequences in the RNA-seq data files
 1. Upload your RNA-seq fasta or fastq files : Use Get Data, Upload file from computer. Large files may need to be uploaded from your local Galaxy’s FTP site, depending on your setup.
 2. Select the “Kodoja_database_search tool 
 3. Select the Kraken and Kaiju k-mer databases you want to use
